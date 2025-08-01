@@ -6,6 +6,7 @@ const CartItem = ({ item }) => {
   const [isUpdating, setIsUpdating] = useState(false);
   const [isRemoving, setIsRemoving] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('en-US', {
@@ -62,8 +63,9 @@ const CartItem = ({ item }) => {
               <img
                 src={item.productImageUrl}
                 alt={item.productName}
-                className="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
+                className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-110${imageLoaded ? ' loaded' : ''}`}
                 onError={() => setImageError(true)}
+                onLoad={() => setImageLoaded(true)}
                 loading="lazy"
               />
             ) : (

@@ -5,6 +5,8 @@ const ProductCard = ({ product }) => {
   const { addToCart, isInCart, getItemQuantity } = useCart();
   const [loading, setLoading] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  
 
   const handleAddToCart = async () => {
     setLoading(true);
@@ -50,8 +52,9 @@ const ProductCard = ({ product }) => {
           <img
             src={product.imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-110${imageLoaded ? ' loaded' : ''}`}
             onError={() => setImageError(true)}
+            onLoad={() => setImageLoaded(true)}
             loading="lazy"
           />
         ) : (
