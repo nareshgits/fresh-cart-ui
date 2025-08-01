@@ -157,12 +157,12 @@ const CartPage = () => {
 
                 {/* Action Buttons */}
                 <div className="mt-6 space-y-3">
-                  <button
-                    className="w-full btn-primary"
-                    onClick={() => alert('Checkout functionality coming soon!')}
+                  <Link
+                    to="/checkout"
+                    className="w-full btn-primary text-center block"
                   >
                     Proceed to Checkout
-                  </button>
+                  </Link>
                   
                   <Link
                     to="/"

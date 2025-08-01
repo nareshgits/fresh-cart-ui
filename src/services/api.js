@@ -85,5 +85,28 @@ export const cartAPI = {
     api.get(`/cart/check?userId=${userId}&productId=${productId}`)
 };
 
+// Order API
+export const orderAPI = {
+  // Process checkout
+  processCheckout: (checkoutData) => api.post('/order/checkout', checkoutData),
+  
+  // Get order by ID
+  getOrder: (orderId) => api.get(`/order/${orderId}`),
+  
+  // Get user's orders
+  getUserOrders: (userId) => api.get(`/order/user/${userId}`),
+  
+  // Update order status (admin)
+  updateOrderStatus: (orderId, status) => 
+    api.put(`/order/${orderId}/status?status=${status}`),
+  
+  // Cancel order
+  cancelOrder: (orderId, userId) => 
+    api.delete(`/order/${orderId}/cancel?userId=${userId}`),
+  
+  // Get user's order count
+  getUserOrderCount: (userId) => api.get(`/order/user/${userId}/count`)
+};
+
 // Export default api instance for custom requests
 export default api; 
