@@ -4,15 +4,7 @@ import { useCart } from '../context/CartContext';
 import CartItem from '../components/CartItem';
 
 const CartPage = () => {
-  const { 
-    items, 
-    totalItems, 
-    totalAmount, 
-    loading, 
-    error, 
-    clearCart, 
-    clearError 
-  } = useCart();
+  const { items, totalItems, totalAmount, loading, error, clearCart } = useCart();
 
   const formatPrice = (price) => {
     return new Intl.NumberFormat('en-US', {
@@ -29,134 +21,197 @@ const CartPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <svg className="animate-spin -ml-1 mr-3 h-12 w-12 text-primary-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          <p className="mt-4 text-gray-600">Loading cart...</p>
+      <div className="min-h-screen bg-gradient-hero">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Header Skeleton */}
+          <div className="mb-8">
+            <div className="h-8 bg-neutral-200 rounded-lg w-48 mb-2 animate-pulse"></div>
+            <div className="h-4 bg-neutral-200 rounded-lg w-64 animate-pulse"></div>
+          </div>
+
+          {/* Cart Items Skeleton */}
+          <div className="space-y-4">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="card">
+                <div className="p-6">
+                  <div className="flex space-x-4">
+                    <div className="w-24 h-24 bg-neutral-200 rounded-lg animate-pulse"></div>
+                    <div className="flex-1 space-y-3">
+                      <div className="h-6 bg-neutral-200 rounded animate-pulse"></div>
+                      <div className="h-4 bg-neutral-200 rounded w-3/4 animate-pulse"></div>
+                      <div className="h-4 bg-neutral-200 rounded w-1/2 animate-pulse"></div>
+                    </div>
+                    <div className="w-20 h-6 bg-neutral-200 rounded animate-pulse"></div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 
-  return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Shopping Cart</h1>
-        <p className="text-gray-600">
-          {totalItems === 0 ? 'Your cart is empty' : 
-           totalItems === 1 ? '1 item in your cart' :
-           `${totalItems} items in your cart`}
-        </p>
-      </div>
-
-      {/* Error Message */}
-      {error && (
-        <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md">
-          <div className="flex justify-between items-start">
-            <div className="flex">
-              <svg className="w-5 h-5 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-              </svg>
-              <div>
-                <p className="font-medium">Cart Error</p>
-                <p className="text-sm">{error}</p>
-              </div>
-            </div>
-            <button
-              onClick={clearError}
-              className="text-red-400 hover:text-red-600"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-            </button>
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto p-8">
+          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
-        </div>
-      )}
-
-      {/* Cart Content */}
-      {items.length === 0 ? (
-        /* Empty Cart */
-        <div className="text-center py-12">
-          <svg className="mx-auto h-24 w-24 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m2.5-5h6" />
-          </svg>
-          <h3 className="mt-6 text-lg font-medium text-gray-900">Your cart is empty</h3>
-          <p className="mt-2 text-gray-500 mb-6">
-            Start shopping to add items to your cart.
-          </p>
-          <Link
-            to="/"
-            className="btn-primary"
-          >
+          <h2 className="text-2xl font-bold text-neutral-900 mb-2">Cart Error</h2>
+          <p className="text-neutral-600 mb-6">{error}</p>
+          <Link to="/" className="btn-primary">
             Continue Shopping
           </Link>
         </div>
-      ) : (
-        /* Cart Items */
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items List */}
-          <div className="lg:col-span-2">
-            <div className="card">
-              <div className="p-6">
-                <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-lg font-medium text-gray-900">Cart Items</h2>
-                  {items.length > 0 && (
-                    <button
-                      onClick={handleClearCart}
-                      className="text-sm text-red-600 hover:text-red-800 font-medium"
-                    >
-                      Clear Cart
-                    </button>
-                  )}
-                </div>
+      </div>
+    );
+  }
 
-                <div className="divide-y divide-gray-200">
-                  {items.map((item) => (
-                    <CartItem key={item.id} item={item} />
-                  ))}
+  if (!items || items.length === 0) {
+    return (
+      <div className="min-h-screen bg-gradient-hero">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gradient mb-2">Shopping Cart</h1>
+            <p className="text-neutral-600">Your cart is currently empty</p>
+          </div>
+
+          {/* Empty Cart Illustration */}
+          <div className="text-center py-16">
+            <div className="w-32 h-32 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-8 opacity-20">
+              <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 1.5M7 13l1.5 1.5M17 21a2 2 0 100-4 2 2 0 000 4zM9 21a2 2 0 100-4 2 2 0 000 4z" />
+              </svg>
+            </div>
+            
+            <h2 className="text-2xl font-bold text-neutral-900 mb-4">Your cart is empty</h2>
+            <p className="text-neutral-600 mb-8 max-w-md mx-auto">
+              Looks like you haven't added any items to your cart yet. 
+              Discover our fresh products and start shopping!
+            </p>
+            
+            <div className="space-y-3 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
+              <Link to="/" className="btn-primary">
+                Start Shopping
+              </Link>
+              <Link to="/" className="btn-secondary">
+                Browse Categories
+              </Link>
+            </div>
+          </div>
+
+          {/* Features */}
+          <div className="mt-16">
+            <div className="card-gradient p-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <h3 className="font-semibold text-neutral-900 mb-2">Fast Delivery</h3>
+                  <p className="text-neutral-600 text-sm">Get your groceries delivered in 30 minutes</p>
+                </div>
+                
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-secondary-500 to-secondary-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h3 className="font-semibold text-neutral-900 mb-2">Quality Guaranteed</h3>
+                  <p className="text-neutral-600 text-sm">Fresh products with 100% satisfaction guarantee</p>
+                </div>
+                
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-gradient-to-r from-accent-500 to-accent-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                    </svg>
+                  </div>
+                  <h3 className="font-semibold text-neutral-900 mb-2">Best Prices</h3>
+                  <p className="text-neutral-600 text-sm">Competitive prices with weekly special offers</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const taxAmount = totalAmount * 0.08; // 8% tax
+  const finalTotal = totalAmount + taxAmount;
+
+  return (
+    <div className="min-h-screen bg-gradient-hero">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gradient mb-2">Shopping Cart</h1>
+          <p className="text-neutral-600">
+            {totalItems === 1 ? '1 item' : `${totalItems} items`} in your cart
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Cart Items */}
+          <div className="lg:col-span-2">
+            <div className="space-y-4">
+              {items.map((item) => (
+                <CartItem key={item.id} item={item} />
+              ))}
+            </div>
+
+            {/* Clear Cart */}
+            <div className="mt-6 text-center">
+              <button
+                onClick={handleClearCart}
+                className="text-red-600 hover:text-red-700 text-sm font-medium hover:underline transition duration-200"
+              >
+                Clear entire cart
+              </button>
             </div>
           </div>
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="card sticky top-24">
+            <div className="card sticky top-8">
               <div className="p-6">
-                <h2 className="text-lg font-medium text-gray-900 mb-6">Order Summary</h2>
+                <h2 className="text-xl font-semibold text-neutral-900 mb-6">Order Summary</h2>
                 
                 <div className="space-y-4">
-                  {/* Summary Details */}
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Items ({totalItems})</span>
-                    <span className="text-gray-900">{formatPrice(totalAmount)}</span>
+                  <div className="flex justify-between text-neutral-600">
+                    <span>Subtotal ({totalItems} items)</span>
+                    <span>{formatPrice(totalAmount)}</span>
                   </div>
                   
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Shipping</span>
-                    <span className="text-green-600">FREE</span>
+                  <div className="flex justify-between text-neutral-600">
+                    <span>Delivery</span>
+                    <span className="text-green-600 font-medium">FREE</span>
                   </div>
                   
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Tax</span>
-                    <span className="text-gray-900">{formatPrice(totalAmount * 0.08)}</span>
+                  <div className="flex justify-between text-neutral-600">
+                    <span>Tax (8%)</span>
+                    <span>{formatPrice(taxAmount)}</span>
                   </div>
                   
-                  <div className="border-t border-gray-200 pt-4">
-                    <div className="flex justify-between text-lg font-medium">
-                      <span className="text-gray-900">Total</span>
-                      <span className="text-gray-900">{formatPrice(totalAmount * 1.08)}</span>
+                  <div className="border-t border-neutral-200 pt-4">
+                    <div className="flex justify-between text-xl font-bold text-neutral-900">
+                      <span>Total</span>
+                      <span className="text-gradient">{formatPrice(finalTotal)}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-6 space-y-3">
+                <div className="mt-8 space-y-3">
                   <Link
                     to="/checkout"
                     className="w-full btn-primary text-center block"
@@ -172,15 +227,15 @@ const CartPage = () => {
                   </Link>
                 </div>
 
-                {/* Shipping Info */}
-                <div className="mt-6 p-4 bg-green-50 rounded-lg">
+                {/* Security Notice */}
+                <div className="mt-6 p-4 bg-primary-50 rounded-lg">
                   <div className="flex items-center">
-                    <svg className="w-5 h-5 text-green-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                    <svg className="w-5 h-5 text-primary-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                     </svg>
                     <div>
-                      <p className="text-sm font-medium text-green-800">Free Shipping</p>
-                      <p className="text-xs text-green-600">On orders over $25</p>
+                      <p className="text-sm font-medium text-primary-800">Secure Checkout</p>
+                      <p className="text-xs text-primary-600">SSL encrypted and secure</p>
                     </div>
                   </div>
                 </div>
@@ -188,7 +243,7 @@ const CartPage = () => {
             </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };
